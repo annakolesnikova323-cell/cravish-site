@@ -54,7 +54,7 @@ h1{font-family:Poppins,sans-serif;font-weight:800;font-size:38px;line-height:39p
 .h-hl .m{background:#F4B232;width:342px;text-align:center;transform:rotate(-1.5deg);position:relative;z-index:1}
 .h-hl .l{background:#C2E866;margin-top:-4px;width:267px;text-align:center}
 .h-sub{width:350px;margin-top:12px;font-family:var(--sf);font-weight:500;font-size:15px;line-height:20px;letter-spacing:-.2px;color:#FFF5DC;text-align:center}
-.btn.hero-cta{width:362px;height:58px;margin:24px 0 4px;gap:12px;padding:0 20px;font-size:17px;line-height:24px}
+.btn.hero-cta{width:362px;height:58px;margin:24px 0 4px;flex:none;gap:12px;padding:0 20px;font-size:17px;line-height:24px}
 .btn .dl{width:24px;height:24px;flex:none}
 @media (max-width:389px){.h-body{transform-origin:top center}}
 
@@ -199,3 +199,10 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
 .btn{animation:pulse 1.8s ease-in-out infinite}
 .btn:active{animation:none}
 @media (prefers-reduced-motion:reduce){.btn{animation:none}}
+
+/* hero rating badge — Figma node 171:2117 (285×72, 24 px under the button) */
+.h-rated{display:flex;align-items:center;justify-content:center;gap:6px;width:285px;height:72px;margin-top:24px}
+.h-rated img{width:72px;height:72px;object-fit:contain;flex:none}
+.h-rated div{width:129px;display:flex;flex-direction:column;align-items:center}
+.h-rated .stars{font-family:Poppins,sans-serif;font-size:20px;line-height:31px;color:#F4B232;letter-spacing:0}
+.h-rated .txt{white-space:nowrap;letter-spacing:-.3px;font-family:var(--sf);font-weight:600;font-size:16px;line-height:19px;color:#FFF5DC;text-align:center}

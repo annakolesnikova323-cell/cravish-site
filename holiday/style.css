@@ -206,10 +206,9 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
 /* every button gently pulses */
 /* calm "tap me": the button lifts a little on its own dark shadow while a red glow ripples out, then settles */
 @keyframes ring{
-  0%{transform:translateY(0);box-shadow:0 4px 0 var(--ink),0 0 0 0 rgba(229,73,29,.55)}
-  18%{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink),0 0 0 6px rgba(229,73,29,.3)}
-  40%{transform:translateY(0);box-shadow:0 4px 0 var(--ink),0 0 0 12px rgba(229,73,29,0)}
-  100%{transform:translateY(0);box-shadow:0 4px 0 var(--ink),0 0 0 12px rgba(229,73,29,0)}}
+  0%{transform:translateY(0);box-shadow:0 4px 0 var(--ink)}
+  18%{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+  40%,100%{transform:translateY(0);box-shadow:0 4px 0 var(--ink)}}
 .btn{animation:ring 2.4s ease-out infinite}
 .btn:active{animation:none}
 @media (prefers-reduced-motion:reduce){.btn{animation:none}}
@@ -226,3 +225,96 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
   background:linear-gradient(rgba(255,245,220,0),rgba(255,245,220,.95) 45%);transform:translateY(120%);transition:transform .3s ease;pointer-events:none}
 .mbar.show{transform:none;pointer-events:auto}
 .mbar .btn{width:100%;max-width:362px;height:58px;gap:12px}
+
+/* =====================================================================
+   SPACING SYSTEM (03.12, Anna): 16 px side margins everywhere, every gap a multiple of 4,
+   tight gaps inside a group, bigger gaps between groups.
+     4  — inside a text pair (eyebrow↔title, title↔line)
+     8  — between items of one list (cards, rows)
+     12 — inside a card (badge ↔ text, icon ↔ text)
+     16 — card padding, side margins
+     24 — heading group ↔ content, content ↔ button
+     48 — section top/bottom
+   ===================================================================== */
+.wrap{padding:0 16px}
+section{padding:48px 0}
+h2,.get h2{padding:0;line-height:1.2}
+.eyebrow,.get .eyebrow{margin:0 0 4px}
+
+/* sticky header */
+.h-bar{height:64px;padding:12px 16px}
+.btn.bar{height:40px;width:auto;padding:0 16px;font-size:16px;align-self:center}
+
+/* first screen: fits one screen with ~40 px of the next section peeking out.
+   Only the PDF pages shrink on short screens; everything else keeps its size. */
+.hero{padding:0 0 16px}
+.h-top{height:0}
+.garland{top:-4px;height:56px}
+.garland svg{height:56px}
+.h-body{max-width:none;padding:0 16px}
+.h-pages{width:auto;height:clamp(180px,calc(100svh - 64px - 430px),330px);aspect-ratio:350/340;flex:none;margin-top:28px}
+.hp{width:62%;height:81.2%}
+.hp-l{left:5.7%;top:12.9%}
+.hp-r{left:32.3%;top:12.9%}
+.hp-c{left:19.1%;top:5%;border-radius:16px}
+.pdfdoc{left:68.9%;top:2.6%;width:15.4%;height:21.2%}
+.h-title{width:100%;margin-top:-112px;padding-top:40px;gap:4px}
+.h-sub{width:100%;max-width:358px;margin-top:12px}
+.btn.hero-cta{width:100%;max-width:358px;height:56px;margin:20px 0 4px}
+.h-rated{height:64px;margin-top:12px;gap:4px}
+.h-rated img{width:56px;height:56px}
+
+/* buttons inside sections */
+.get .btn,.mbar .btn{width:100%;max-width:358px;height:56px;margin:0}
+.btn.red{height:56px}
+
+/* what you get */
+.get{padding:48px 0}
+.get .wrap{max-width:390px;padding:0 16px;gap:24px}
+.get .ncards{gap:8px}
+.nt{padding:16px;gap:12px}
+
+/* price box */
+.price{padding:48px 0}
+.pbox{padding:24px 16px;box-shadow:none}
+.pbox h2{margin:0}
+.pl{margin:8px 0 4px}
+.ends{margin:0 0 24px}
+.gets{gap:8px;margin:0 0 24px}
+.gets li{gap:12px;padding:8px;border-radius:16px}
+.guarantee{gap:12px;padding:16px;margin:0 0 24px}
+
+/* weekly menu */
+.weeks{gap:8px;margin-top:24px}
+.wcard{padding:16px 16px 4px}
+.wh{padding-bottom:8px}
+.wrow{gap:12px;padding:8px 0}
+
+/* inside the PDF */
+.prow{gap:48px;margin-top:24px}
+.prow figcaption{margin-top:24px}
+.slist{padding:16px}
+.slist h4{margin:16px 0 8px 4px}
+.slist .more{margin-top:12px}
+
+/* how it works */
+.steps{gap:8px;margin-top:24px}
+.step{padding:16px}
+.step .n{margin-bottom:12px}
+.step strong{margin-bottom:4px}
+
+/* reviews */
+.rgrid{gap:8px;margin-top:24px}
+.rv{padding:16px}
+.ra{gap:12px;margin-bottom:8px}
+.reviews .note{margin-top:16px}
+
+/* faq */
+.qs{gap:8px;margin-top:24px}
+.faq details{padding:16px}
+.faq details p{margin-top:8px}
+
+/* final + footer */
+.final{padding:48px 0}
+.final p{margin:12px auto 24px}
+footer{padding:24px 0 96px}

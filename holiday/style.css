@@ -233,11 +233,11 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
      8  — between items of one list (cards, rows)
      12 — inside a card (badge ↔ text, icon ↔ text)
      16 — card padding, side margins
-     24 — heading group ↔ content, content ↔ button
-     48 — section top/bottom
+     24 — between groups inside a section (heading ↔ content, content ↔ button)
+     32 — first and last spacing of EVERY section, hero and footer included
    ===================================================================== */
 .wrap{padding:0 16px}
-section{padding:48px 0}
+section{padding:32px 0}
 h2,.get h2{padding:0;line-height:1.2}
 .eyebrow,.get .eyebrow{margin:0 0 4px}
 
@@ -245,14 +245,14 @@ h2,.get h2{padding:0;line-height:1.2}
 .h-bar{height:64px;padding:12px 16px}
 .btn.bar{height:40px;width:auto;padding:0 16px;font-size:16px;align-self:center}
 
-/* first screen: fits one screen with ~40 px of the next section peeking out.
+/* first screen: fits one screen with the next section peeking out (~70 px at 844).
    Only the PDF pages shrink on short screens; everything else keeps its size. */
-.hero{padding:0 0 16px}
+.hero{padding:0 0 32px}
 .h-top{height:0}
 .garland{top:-4px;height:56px}
 .garland svg{height:56px}
 .h-body{max-width:none;padding:0 16px}
-.h-pages{width:auto;height:clamp(180px,calc(100svh - 64px - 430px),330px);aspect-ratio:350/340;flex:none;margin-top:28px}
+.h-pages{width:auto;height:clamp(180px,calc(100svh - 540px),330px);aspect-ratio:350/340;flex:none;margin-top:32px}
 .hp{width:62%;height:81.2%}
 .hp-l{left:5.7%;top:12.9%}
 .hp-r{left:32.3%;top:12.9%}
@@ -260,8 +260,8 @@ h2,.get h2{padding:0;line-height:1.2}
 .pdfdoc{left:68.9%;top:2.6%;width:15.4%;height:21.2%}
 .h-title{width:100%;margin-top:-112px;padding-top:40px;gap:4px}
 .h-sub{width:100%;max-width:358px;margin-top:12px}
-.btn.hero-cta{width:100%;max-width:358px;height:56px;margin:20px 0 4px}
-.h-rated{height:64px;margin-top:12px;gap:4px}
+.btn.hero-cta{width:100%;max-width:358px;height:56px;margin:24px 0 0}
+.h-rated{height:auto;min-height:64px;align-items:center;margin-top:12px;gap:4px}
 .h-rated img{width:56px;height:56px}
 
 /* buttons inside sections */
@@ -269,13 +269,13 @@ h2,.get h2{padding:0;line-height:1.2}
 .btn.red{height:56px}
 
 /* what you get */
-.get{padding:48px 0}
+.get{padding:32px 0}
 .get .wrap{max-width:390px;padding:0 16px;gap:24px}
 .get .ncards{gap:8px}
 .nt{padding:16px;gap:12px}
 
 /* price box */
-.price{padding:48px 0}
+.price{padding:32px 0}
 .pbox{padding:24px 16px;box-shadow:none}
 .pbox h2{margin:0}
 .pl{margin:8px 0 4px}
@@ -291,8 +291,8 @@ h2,.get h2{padding:0;line-height:1.2}
 .wrow{gap:12px;padding:8px 0}
 
 /* inside the PDF */
-.prow{gap:48px;margin-top:24px}
-.prow figcaption{margin-top:24px}
+.prow{gap:24px;margin-top:24px}
+.prow figcaption{margin-top:12px}
 .slist{padding:16px}
 .slist h4{margin:16px 0 8px 4px}
 .slist .more{margin-top:12px}
@@ -307,7 +307,7 @@ h2,.get h2{padding:0;line-height:1.2}
 .rgrid{gap:8px;margin-top:24px}
 .rv{padding:16px}
 .ra{gap:12px;margin-bottom:8px}
-.reviews .note{margin-top:16px}
+.reviews .note{margin-top:24px}
 
 /* faq */
 .qs{gap:8px;margin-top:24px}
@@ -315,6 +315,7 @@ h2,.get h2{padding:0;line-height:1.2}
 .faq details p{margin-top:8px}
 
 /* final + footer */
-.final{padding:48px 0}
+.final{padding:32px 0}
 .final p{margin:12px auto 24px}
-footer{padding:24px 0 96px}
+footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
+.mbar{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}

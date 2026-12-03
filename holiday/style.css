@@ -27,12 +27,12 @@ section{padding:56px 0;position:relative}
 /* hero — 1:1 with Figma node 129:10 (390 wide) */
 .hero{background:#1F4D2A;color:#fff;padding:0 0 42px;overflow:hidden;position:relative}
 #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.h-top{position:relative;z-index:2;height:114px}
+.h-top{position:relative;z-index:2;height:42px}
 .h-bar{display:flex;justify-content:space-between;align-items:center;height:72px;padding:12px 20px;max-width:1080px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:800;font-size:19px;line-height:29px;color:#FFF5DC;text-decoration:none}
 .logo img{width:32px;height:32px;border-radius:8px}
 .btn.bar{height:44px;width:165px;padding:0;font-size:17px;line-height:24px;align-self:flex-start}
-.garland{position:absolute;left:50%;top:72px;width:1280px;height:70px;margin-left:-640px;pointer-events:none}
+.garland{position:absolute;left:50%;top:0;width:1280px;height:70px;margin-left:-640px;pointer-events:none}
 .garland svg{width:1280px;height:70px;display:block}
 .bulb{animation:tw 2.4s ease-in-out infinite}
 .bulb:nth-child(3n){animation-delay:.8s}.bulb:nth-child(3n+1){animation-delay:1.6s}
@@ -189,3 +189,13 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
   .stack{max-width:380px}
   footer .wrap{flex-direction:row;justify-content:space-between}
 }
+
+/* sticky header (stays on top while scrolling) */
+.topnav{position:sticky;top:0;z-index:50;background:#1F4D2A}
+.h-bar{width:100%}
+
+/* every button gently pulses */
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.btn{animation:pulse 1.8s ease-in-out infinite}
+.btn:active{animation:none}
+@media (prefers-reduced-motion:reduce){.btn{animation:none}}

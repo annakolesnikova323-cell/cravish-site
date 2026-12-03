@@ -205,11 +205,13 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
 
 /* every button gently pulses */
 /* calm "tap me": the button lifts a little on its own dark shadow while a red glow ripples out, then settles */
+/* light pulse (Anna 03.12): grows 4 % and lifts 2 px, then settles; no coloured glow */
 @keyframes ring{
-  0%{transform:translateY(0);box-shadow:0 4px 0 var(--ink)}
-  18%{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
-  40%,100%{transform:translateY(0);box-shadow:0 4px 0 var(--ink)}}
-.btn{animation:ring 2.4s ease-out infinite}
+  0%{transform:translateY(0) scale(1);box-shadow:0 4px 0 var(--ink)}
+  20%{transform:translateY(-2px) scale(1.04);box-shadow:0 6px 0 var(--ink)}
+  45%,100%{transform:translateY(0) scale(1);box-shadow:0 4px 0 var(--ink)}}
+.btn{animation:ring 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.btn{animation:none}}
 .btn:active{animation:none}
 @media (prefers-reduced-motion:reduce){.btn{animation:none}}
 

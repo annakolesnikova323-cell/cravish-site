@@ -2,8 +2,8 @@
 :root{--cream:#FFF5DC;--paper:#FFFCF2;--ink:#1E1912;--muted:#7D6F5A;--hair:rgba(30,25,18,.1);--tomato:#E5491D;--red:#D62828;--forest:#1F4D2A;--forest2:#2A6238;--mustard:#F4B232;--lime:#C2E866;--lavender:#B79DF2;--pink:#FFB5CB;
   --sf:-apple-system,"SF Pro Text","SF Pro",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--sf);background:var(--cream);color:var(--ink);line-height:1.4;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font-family:var(--sf);background:var(--cream);color:var(--ink);line-height:1.4;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative}
@@ -58,19 +58,28 @@ h1{font-family:Poppins,sans-serif;font-weight:800;font-size:38px;line-height:39p
 .btn .dl{width:24px;height:24px;flex:none}
 @media (max-width:389px){.h-body{transform-origin:top center}}
 
-/* what you get */
-.get .ncards{display:grid;grid-template-columns:1fr;gap:14px;margin:24px 0}
-.ncard{display:flex;background:#fff;border:2.5px solid var(--ink);border-radius:24px;overflow:hidden;min-height:150px}
+/* what you get — 1:1 with Figma node 132:1162 */
+.get{padding:32px 16px}
+.get .wrap{max-width:358px;padding:0;display:flex;flex-direction:column;gap:32px;align-items:stretch}
+.get .head{display:flex;flex-direction:column;align-items:center}
+.get .eyebrow{font-family:Poppins,sans-serif;font-weight:700;font-size:14px;line-height:21px;color:#E5491D;margin:0}
+.get h2{padding:10px 4px 0;font-family:Poppins,sans-serif;font-weight:800;font-size:30px;line-height:31.67px;letter-spacing:0;text-align:center;color:#1E1912}
+.get .ncards{display:flex;flex-direction:column;gap:8px;margin:0}
+.ncard{display:flex;align-items:stretch;background:#fff;border:2.5px solid #1E1912;border-radius:24px;overflow:hidden;min-height:0}
 .ncard.rev{flex-direction:row-reverse}
-.ncard img{width:150px;flex:none;object-fit:cover}
-.nt{flex:1;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.nb{align-self:flex-start;display:flex;align-items:baseline;gap:6px;border:2px solid var(--ink);border-radius:16px;padding:2px 14px 2px 12px;margin-bottom:6px}
-.nb b{font-family:Poppins,sans-serif;font-weight:800;font-size:36px;line-height:1.4}
-.nb span{font-weight:600;font-size:16px}
-.nb.lime{background:var(--lime)}.nb.mustard{background:var(--mustard)}.nb.lavender{background:var(--lavender)}.nb.pink{background:var(--pink)}
-.nt strong{font-family:Poppins,sans-serif;font-weight:700;font-size:20px;line-height:1.3}
-.nt p{font-size:14px;font-weight:500}
-.get .btn{display:flex;margin:0 auto}
+.ncard .ph{position:relative;width:150px;flex:none}
+.ncard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ncard:not(.rev) .ph{border-right:2.5px solid #1E1912}
+.ncard.rev .ph{border-left:2.5px solid #1E1912}
+.nt{flex:1;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.nb{align-self:flex-start;display:flex;align-items:baseline;gap:6px;border:2px solid #1E1912;border-radius:16px;padding:2px 14px 2px 12px;margin:0}
+.nb b{font-family:Poppins,sans-serif;font-weight:800;font-size:36px;line-height:51px}
+.nb span{font-family:var(--sf);font-weight:600;font-size:16px;line-height:19px}
+.nb.lime{background:#C2E866}.nb.mustard{background:#F4B232}.nb.lavender{background:#B79DF2}.nb.pink{background:#FFB5CB}
+.nt .tx{display:flex;flex-direction:column;gap:4px}
+.nt strong{font-family:Poppins,sans-serif;font-weight:700;font-size:20px;line-height:28px}
+.nt p{font-family:var(--sf);font-weight:500;font-size:14px;line-height:17px}
+.get .btn{width:362px;height:58px;margin:0 -2px 4px;gap:12px;padding:0 20px;align-self:center}
 
 /* price box (appears three times) */
 .price{background:radial-gradient(circle at 15% 10%,#2E7040,transparent 55%),radial-gradient(circle at 85% 90%,#2E7040,transparent 50%),var(--forest)}
@@ -195,8 +204,10 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
 .h-bar{width:100%}
 
 /* every button gently pulses */
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-.btn{animation:pulse 1.8s ease-in-out infinite}
+/* "tap me, I'm here": a clear bounce plus a glowing ring that ripples out */
+@keyframes pulse{0%,100%{transform:scale(1)}12%{transform:scale(1.1)}24%{transform:scale(.97)}36%{transform:scale(1.06)}50%{transform:scale(1)}}
+@keyframes ring{0%{box-shadow:0 4px 0 var(--ink),0 0 0 0 rgba(244,178,50,.85)}70%{box-shadow:0 4px 0 var(--ink),0 0 0 16px rgba(244,178,50,0)}100%{box-shadow:0 4px 0 var(--ink),0 0 0 0 rgba(244,178,50,0)}}
+.btn{animation:pulse 1.6s ease-in-out infinite,ring 1.6s ease-out infinite}
 .btn:active{animation:none}
 @media (prefers-reduced-motion:reduce){.btn{animation:none}}
 
@@ -206,3 +217,9 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
 .h-rated div{width:129px;display:flex;flex-direction:column;align-items:center}
 .h-rated .stars{font-family:Poppins,sans-serif;font-size:20px;line-height:31px;color:#F4B232;letter-spacing:0}
 .h-rated .txt{white-space:nowrap;letter-spacing:-.3px;font-family:var(--sf);font-weight:600;font-size:16px;line-height:19px;color:#FFF5DC;text-align:center}
+
+/* sticky bottom "Download PDF" (after the first screen) */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center;
+  background:linear-gradient(rgba(255,245,220,0),rgba(255,245,220,.95) 45%);transform:translateY(120%);transition:transform .3s ease;pointer-events:none}
+.mbar.show{transform:none;pointer-events:auto}
+.mbar .btn{width:100%;max-width:362px;height:58px;gap:12px}

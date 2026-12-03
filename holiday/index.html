@@ -40,10 +40,9 @@
 </header>
 
 <section class="get"><div class="wrap">
-  <p class="eyebrow">What you get</p>
-  <h2 class="c">Everything you'll cook from Dec 7 to New Year's Eve</h2>
-  <div class="ncards"><div class="ncard"><img src="img/w2d1.jpg" alt=""><div class="nt"><div class="nb lime"><b>14</b><span>dinners</span></div><strong>Easy Meals</strong><p>ready in less than 60 min</p></div></div><div class="ncard rev"><img src="img/xm1.jpg" alt=""><div class="nt"><div class="nb mustard"><b>9</b><span>recipes</span></div><strong>Christmas Day</strong><p>Brunch, glazed ham, 4 sides, dessert</p></div></div><div class="ncard"><img src="img/ny5.jpg" alt=""><div class="nt"><div class="nb lavender"><b>6</b><span>treats</span></div><strong>New Year's Eve party</strong><p>Snacks and a sparkling drink</p></div></div><div class="ncard rev"><img src="img/xb2.jpg" alt=""><div class="nt"><div class="nb pink"><b>16</b><span>recipes</span></div><strong>Kids will love</strong><p>Pizza trees, snowmen, sliders</p></div></div><div class="ncard"><img src="img/xd1.jpg" alt=""><div class="nt"><div class="nb lime"><b>6</b><span>bakes</span></div><strong>Sweet treats</strong><p>Reindeer brownies, Nutella stars</p></div></div><div class="ncard rev"><img src="img/groceries.jpg" alt=""><div class="nt"><div class="nb mustard"><b>5</b><span>lists</span></div><strong>Shopping lists</strong><p>One trip a week, sorted by aisle</p></div></div></div>
-  <a class="btn wide buy" href="#buy">Download PDF <svg class="dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 7.97" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 11v9m-3.5-3.5L12 20l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="head"><p class="eyebrow">What you get</p><h2>Everything you'll cook from Dec 7 to New Year's Eve</h2></div>
+  <div class="ncards"><div class="ncard"><div class="ph"><img src="img/w2d1.jpg" alt=""></div><div class="nt"><div class="nb lime"><b>14</b><span>dinners</span></div><div class="tx"><strong>Easy Meals</strong><p>ready in less then 60 min</p></div></div></div><div class="ncard rev"><div class="ph"><img src="img/xm1.jpg" alt=""></div><div class="nt"><div class="nb mustard"><b>9</b><span>recipes</span></div><div class="tx"><strong>Christmas Day</strong><p>Brunch, glazed ham, 4 sides, dessert</p></div></div></div><div class="ncard"><div class="ph"><img src="img/ny5.jpg" alt=""></div><div class="nt"><div class="nb lavender"><b>6</b><span>treats</span></div><div class="tx"><strong>New Year's Eve party</strong><p>Snacks and a sparkling drink</p></div></div></div><div class="ncard rev"><div class="ph"><img src="img/xb2.jpg" alt=""></div><div class="nt"><div class="nb pink"><b>16</b><span>recipes</span></div><div class="tx"><strong>Kids will love</strong><p>Pizza trees, snowmen, sliders</p></div></div></div><div class="ncard"><div class="ph"><img src="img/xd1.jpg" alt=""></div><div class="nt"><div class="nb lime"><b>6</b><span>bakes</span></div><div class="tx"><strong>Sweet treats</strong><p>Reindeer brownies, Nutella stars</p></div></div></div><div class="ncard rev"><div class="ph"><img src="img/groceries.jpg" alt=""></div><div class="nt"><div class="nb mustard"><b>5</b><span>lists</span></div><div class="tx"><strong>Shopping lists</strong><p>One trip a week, sorted by aisle</p></div></div></div></div>
+  <a class="btn buy" href="#buy">Download PDF <svg class="dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 7.97" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 11v9m-3.5-3.5L12 20l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div></section>
 
 <section class="price" id="buy"><div class="wrap"><div class="pbox">
@@ -147,6 +146,8 @@
 
 <footer><div class="wrap"><span>© 2026 Cravish · <a href="https://annakolesnikova323-cell.github.io/cravish-site/privacy">Privacy</a></span><span>Questions? <a href="mailto:cravish.support@gmail.com">cravish.support@gmail.com</a></span></div></footer>
 
+<div class="mbar" id="mbar"><a class="btn buy" href="#buy">Download PDF <svg class="dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 7.97" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 11v9m-3.5-3.5L12 20l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+
 <script>
 // Creem payment link (Creem dashboard → Product → Share). While empty, buttons scroll to the price box.
 const CHECKOUT_URL = "";
@@ -168,6 +169,18 @@ if (CHECKOUT_URL) document.querySelectorAll("a.buy").forEach(a => a.href = CHECK
   (function tick(){ x.clearRect(0, 0, W, H); x.fillStyle = "rgba(255,255,255,.75)";
     f.forEach(p => { p.y += p.s / H * 2.2; p.d += .01; if (p.y > 1) p.y = -.02; x.beginPath(); x.arc(p.x * W + Math.sin(p.d) * 10, p.y * H, p.r, 0, 7); x.fill(); });
     requestAnimationFrame(tick); })();
+})();
+
+// sticky bottom button: appears once the first screen's button scrolls away,
+// hides while another Download button is already on screen (no doubles)
+(function(){
+  const bar = document.getElementById("mbar"), heroBtn = document.querySelector(".hero-cta");
+  const others = [...document.querySelectorAll("main .btn, section .btn")];
+  let heroGone = false; const visible = new Set();
+  const upd = () => bar.classList.toggle("show", heroGone && visible.size === 0);
+  new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting && e.boundingClientRect.top < 0; upd(); }).observe(heroBtn);
+  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)); upd(); });
+  others.forEach(b => io.observe(b));
 })();
 </script>
 </body>

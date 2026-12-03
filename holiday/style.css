@@ -204,9 +204,13 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
 .h-bar{width:100%}
 
 /* every button gently pulses */
-/* no bounce: a soft glow ripples out from the button */
-@keyframes ring{0%{box-shadow:0 4px 0 var(--ink),0 0 0 0 rgba(244,178,50,.7)}75%{box-shadow:0 4px 0 var(--ink),0 0 0 14px rgba(244,178,50,0)}100%{box-shadow:0 4px 0 var(--ink),0 0 0 0 rgba(244,178,50,0)}}
-.btn{animation:ring 2s ease-out infinite}
+/* calm "tap me": the button lifts a little on its own dark shadow while a red glow ripples out, then settles */
+@keyframes ring{
+  0%{transform:translateY(0);box-shadow:0 4px 0 var(--ink),0 0 0 0 rgba(229,73,29,.55)}
+  18%{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink),0 0 0 6px rgba(229,73,29,.3)}
+  40%{transform:translateY(0);box-shadow:0 4px 0 var(--ink),0 0 0 12px rgba(229,73,29,0)}
+  100%{transform:translateY(0);box-shadow:0 4px 0 var(--ink),0 0 0 12px rgba(229,73,29,0)}}
+.btn{animation:ring 2.4s ease-out infinite}
 .btn:active{animation:none}
 @media (prefers-reduced-motion:reduce){.btn{animation:none}}
 

@@ -523,3 +523,8 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
   .get .btn{align-self:center;width:100%;max-width:420px}
   section h2{text-wrap:balance}
 }
+
+/* Hero cover: the image now has transparent rounded corners of its own (hero-c.webp),
+   so nothing is clipped in CSS and no white corner pixels can show at any size. */
+.hp-c{border-radius:0;overflow:visible}
+.hp-c img{object-fit:fill}

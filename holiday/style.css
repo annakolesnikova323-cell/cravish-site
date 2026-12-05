@@ -509,3 +509,17 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
   .slist > .more{grid-area:more}
   .slist .sk{right:-14px}
 }
+
+/* ===== WHAT YOU GET: fluid between phone and desktop (Anna 05.12) =====
+   It was locked to 390 px, so on wider phones and tablets it sat in a narrow column. */
+@media (max-width:899px){
+  .get .wrap{max-width:none}
+}
+@media (min-width:600px) and (max-width:899px){
+  .get .ncards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ncard.rev{flex-direction:row}
+  .ncard.rev .ph{border-left:0;border-right:2.5px solid #1E1912}
+  .ncard .ph{width:42%}
+  .get .btn{align-self:center;width:100%;max-width:420px}
+  section h2{text-wrap:balance}
+}

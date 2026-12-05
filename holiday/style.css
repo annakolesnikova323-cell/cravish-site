@@ -372,23 +372,3 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
 .pinfo .timer .tc{font-family:Poppins,sans-serif;font-weight:700;font-size:18px;line-height:24px;letter-spacing:0;color:var(--red)}
 .pinfo .timer .tc b{color:var(--red)}
 
-/* PRICE BOX COMPACT (05.12, Anna): the whole box incl. the button should fit one phone screen.
-   Same content, tighter: one-line heading, 16 px between groups inside the card, slimmer rows. */
-.pbox{padding:20px 16px 16px}
-.pbox h2{font-size:24px;line-height:32px}
-.pinfo{margin:12px 0 16px;padding:12px 16px}
-.pinfo .pl .now{font-size:40px;line-height:44px}
-.pinfo .pl s{font-size:24px}
-.pinfo .ends{margin:0 0 8px}
-.pinfo .ends .tl{font-size:14px;line-height:20px} /* short label "Sale ends in" (Anna 05.12: shorter wording, not smaller type) */
-.pinfo .timer .tc{font-size:16px;line-height:20px}
-.per{font-size:15px;line-height:20px}
-.gets{gap:4px;margin:0 0 16px}
-.gets li{gap:12px;padding:4px 8px 4px 4px;border-radius:12px;font-size:14px;line-height:18px}
-.gets img{width:40px;height:40px;border-radius:8px}
-.gets i{width:24px;height:24px;font-size:12px}
-.guarantee{gap:12px;padding:12px;margin:0 0 16px;border-radius:16px}
-.seal{width:48px;height:48px;border-width:2px}
-.seal b{font-size:16px}.seal span{font-size:8px}
-.guarantee strong{font-size:15px;line-height:20px}
-.guarantee p{font-size:13px;line-height:18px}

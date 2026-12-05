@@ -399,3 +399,4 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
 .st svg{width:16px;height:16px}
 .rv p{font-family:var(--sf);font-weight:400;font-size:17px;line-height:25px;letter-spacing:-.2px;color:var(--ink)}
 .rv mark{background:linear-gradient(transparent 55%,rgba(244,178,50,.55) 55%);color:inherit;font-weight:600;padding:0 1px}
+.reviews .note{margin-top:16px;font-weight:400;font-size:12px;line-height:16px;color:rgba(30,25,18,.55)} /* one small line (Anna 05.12) */

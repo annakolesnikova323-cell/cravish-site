@@ -384,3 +384,6 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
 .pinfo .ends{margin:0 0 4px}
 .terms{margin:0}
 .pinfo{margin-top:16px} /* a bit more air between the title and the price (Anna 05.12) */
+/* rating badge replaces the money-back guarantee in the price card (Anna 05.12) */
+.h-rated.in-card{margin:0 auto 16px;min-height:56px}
+.h-rated.in-card .txt{color:var(--ink)}

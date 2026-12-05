@@ -528,3 +528,7 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
    so nothing is clipped in CSS and no white corner pixels can show at any size. */
 .hp-c{border-radius:0;overflow:visible}
 .hp-c img{object-fit:fill}
+
+/* Week 4 in the menu (Anna 05.12) */
+@media (min-width:600px) and (max-width:899px){.weeks{grid-template-columns:repeat(2,1fr);gap:12px}}
+@media (min-width:900px){.weeks{grid-template-columns:repeat(4,1fr)}}

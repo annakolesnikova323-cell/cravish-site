@@ -346,11 +346,10 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
 .slist .more{margin-top:12px;font-family:var(--sf);line-height:23.25px}
 .slist .sk{width:56px;right:-7.5px;top:-30px;left:auto;transform:rotate(14deg)}
 
-/* sale countdown in the price box (05.12) — replaces the "Sale price ends Dec 7" line.
-   Static info, so no shadow (shadow = interactive). */
-.timer{margin:0 0 24px;text-align:center}
-.timer .tl{font-weight:700;font-size:13px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.timer .tc{display:flex;justify-content:center;gap:8px}
-.timer .tc span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:64px;background:var(--paper);border:2px solid var(--ink);border-radius:12px}
-.timer .tc b{font-family:Poppins,sans-serif;font-weight:800;font-size:28px;line-height:32px;color:var(--ink);font-variant-numeric:tabular-nums}
-.timer .tc small{font-weight:600;font-size:11px;line-height:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+/* sale countdown (05.12): one quiet line, same look as the old "Sale price ends Dec 7" text,
+   so the price stays the focus. Numbers don't jump: tabular figures. */
+.timer .tc{font-variant-numeric:tabular-nums;white-space:nowrap;text-transform:none}
+.timer .tc b{font-weight:700;color:var(--ink)}
+/* after the sale: the full price is calm, not a big red number (price scares) */
+.pl.full{margin:8px 0 24px}
+.pl.full .now{font-size:32px;font-weight:700;color:var(--ink)}

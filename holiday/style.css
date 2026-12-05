@@ -451,3 +451,61 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
   .reviews .note{text-align:center}
   footer .wrap{flex-direction:row;justify-content:space-between}
 }
+
+/* ===== DESKTOP v2 (Anna 05.12) ===== */
+/* Hero pages: corner rounding scales with the picture. The cover image carries its own
+   rounded green frame (about 55 px on 651x828), so a fixed 16 px radius let its white
+   corners show once the cover was drawn larger on desktop. */
+.hp{border-radius:4.6%/3.6%}
+.hp-c{border-radius:8.6%/6.8%}
+/* Reviews heading = same size as every other section heading */
+.reviews h2{font-size:30px;line-height:1.15}
+
+@media (min-width:900px){
+  section h2,.get h2,.pages h2,.reviews h2{font-size:36px;line-height:1.2}
+  section h2{text-wrap:balance}
+
+  /* What you get: shorter cards, less empty space */
+  .get{padding:56px 32px}
+  .get .head{margin-bottom:24px}
+  .get .ncards{gap:16px}
+  .ncard{height:168px}
+  .ncard .ph{width:40%}
+  .nt{padding:16px;gap:8px}
+  .nb{padding:0 12px 0 10px;border-radius:12px}
+  .nb b{font-size:28px;line-height:38px}
+  .nb span{font-size:15px}
+  .nt strong{font-size:18px;line-height:24px}
+  .nt p{font-size:14px;line-height:18px}
+  .get{padding:48px 32px}
+  .get .wrap{gap:32px}
+  .get .head,.get .ncards{margin:0}
+  .get .btn{margin-top:0}
+  .prow figcaption{min-height:56px}
+
+  /* Price: two columns inside one card. What you get on the left, price and button on the right */
+  .pbox{max-width:920px;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;
+    grid-template-areas:"title title" "gets info" "gets rated" "gets btn";align-items:center;padding:40px 40px 40px}
+  .pbox h2{grid-area:title;margin:0 0 32px}
+  .pbox .gets{grid-area:gets;margin:0;align-self:center}
+  .pbox .pinfo{grid-area:info;margin:0 0 16px;align-self:end}
+  .pbox .h-rated.in-card{grid-area:rated;margin:0 auto 16px}
+  .pbox .btn{grid-area:btn;align-self:start;width:100%}
+  .pinfo .pl .now{font-size:56px;line-height:60px}
+
+  /* Inside the PDF: caption above each picture, both pictures the same visual weight */
+  .prow{display:grid;grid-template-columns:400px 1fr;gap:56px;max-width:1000px;margin:40px auto 0;align-items:start}
+  .prow figure{display:flex;flex-direction:column;width:auto}
+  .prow figcaption{order:-1;margin:0 0 24px;text-align:left;font-family:Poppins,sans-serif;font-weight:700;font-size:20px;line-height:28px;color:#fff}
+  .page1{width:400px;height:516px;margin:0}
+  .page1 .pg{width:400px;height:516px}
+  .pages .pdfbadge{left:56px;top:6px}
+  .slist{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;
+    grid-template-areas:"sh sh" "h1 h2" "u1 u2" "u1 h3" "u1 u3" "more more";align-items:start;padding:24px}
+  .slist > .sh{grid-area:sh}
+  .slist > h4:nth-of-type(1){grid-area:h1} .slist > ul:nth-of-type(1){grid-area:u1}
+  .slist > h4:nth-of-type(2){grid-area:h2} .slist > ul:nth-of-type(2){grid-area:u2}
+  .slist > h4:nth-of-type(3){grid-area:h3} .slist > ul:nth-of-type(3){grid-area:u3}
+  .slist > .more{grid-area:more}
+  .slist .sk{right:-14px}
+}

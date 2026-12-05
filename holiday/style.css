@@ -387,3 +387,15 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
 /* rating badge replaces the money-back guarantee in the price card (Anna 05.12) */
 .h-rated.in-card{margin:0 auto 16px;min-height:56px}
 .h-rated.in-card .txt{color:var(--ink)}
+
+/* REVIEWS READABILITY (05.12, Anna: "the text is too small, I don't want to read it").
+   Bigger body text for a 45+ audience, one key phrase per review highlighted (the reviewer's own words)
+   so the section can be skimmed, a bit more air between cards. */
+.rgrid{gap:12px}
+.rv{padding:16px;border-width:2px}
+.ra{gap:12px;margin-bottom:12px}
+.ra img{width:48px;height:48px}
+.ra b{font-size:17px;line-height:22px}
+.st svg{width:16px;height:16px}
+.rv p{font-family:var(--sf);font-weight:400;font-size:17px;line-height:25px;letter-spacing:-.2px;color:var(--ink)}
+.rv mark{background:linear-gradient(transparent 55%,rgba(244,178,50,.55) 55%);color:inherit;font-weight:600;padding:0 1px}

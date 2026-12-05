@@ -400,3 +400,54 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
 .rv p{font-family:var(--sf);font-weight:400;font-size:17px;line-height:25px;letter-spacing:-.2px;color:var(--ink)}
 .rv mark{background:linear-gradient(transparent 55%,rgba(244,178,50,.55) 55%);color:inherit;font-weight:600;padding:0 1px}
 .reviews .note{margin-top:16px;font-weight:400;font-size:12px;line-height:16px;color:rgba(30,25,18,.55)} /* one small line (Anna 05.12) */
+
+/* =====================================================================
+   DESKTOP (05.12, Anna: "adapt from the mobile version"). Mobile stays as is;
+   from 900 px wide: content up to 1120 px, hero in two columns, card lists in 3-column grids,
+   reading-heavy blocks (price card, FAQ) stay a narrow centered column.
+   ===================================================================== */
+@media (min-width:900px){
+  .wrap{max-width:1120px;padding:0 32px}
+  section{padding:64px 0}
+  section h2{font-size:36px;line-height:1.2}
+  .h-bar{max-width:1120px;margin:0 auto;padding:12px 32px}
+
+  /* hero: text left, PDF pages right, fills the first screen */
+  .hero{padding:0}
+  .h-body{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"title pages" "sub pages" "cta pages" "rated pages";
+    column-gap:64px;align-content:center;align-items:center;max-width:1120px;margin:0 auto;padding:72px 32px 48px;min-height:calc(100svh - 64px - 64px)} /* leaves ~64 px of the next section peeking */
+  .h-pages{grid-area:pages;justify-self:center;height:min(480px,calc(100svh - 220px));margin:0}
+  .h-title{grid-area:title;align-self:end;width:auto;margin:0;padding:0;background:none}
+  h1{font-size:46px;line-height:48px}
+  .h-sub{grid-area:sub;justify-self:center;max-width:420px;margin-top:16px;font-size:17px;line-height:24px}
+  .btn.hero-cta{grid-area:cta;justify-self:center;margin:24px 0 0}
+  .h-rated{grid-area:rated;justify-self:center;align-self:start;margin-top:16px}
+
+  /* what you get: 3 × 2 cards, all with the photo on the left */
+  .get{padding:64px 32px}
+  .get .wrap{max-width:1120px}
+  .get .ncards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .ncard.rev{flex-direction:row}
+  .ncard.rev .ph{border-left:0;border-right:2.5px solid #1E1912}
+
+  /* weekly menu, how it works, reviews: 3 columns */
+  .weeks,.steps,.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+  .steps{align-items:stretch}
+
+  /* inside the PDF: recipe page and shopping list side by side */
+  .prow{flex-direction:row;justify-content:center;align-items:center;gap:64px}
+  .prow figure{width:auto;flex:0 1 420px}
+  .page1{width:440px;height:568px}
+  .page1 .pg{width:440px;height:568px}
+  .pages .pdfbadge{left:60px;top:8px}
+  /* the header button is always visible on desktop, so no bottom bar covering the content */
+  .mbar{display:none}
+  .final h2{max-width:640px}
+  .final p{max-width:480px}
+  footer{padding-bottom:32px}
+
+  /* narrow reading columns */
+  .qs{max-width:720px;margin-left:auto;margin-right:auto}
+  .reviews .note{text-align:center}
+  footer .wrap{flex-direction:row;justify-content:space-between}
+}

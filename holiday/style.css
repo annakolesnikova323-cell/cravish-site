@@ -346,10 +346,21 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
 .slist .more{margin-top:12px;font-family:var(--sf);line-height:23.25px}
 .slist .sk{width:56px;right:-7.5px;top:-30px;left:auto;transform:rotate(14deg)}
 
-/* sale countdown (05.12): one quiet line, same look as the old "Sale price ends Dec 7" text,
-   so the price stays the focus. Numbers don't jump: tabular figures. */
+/* PRICE BLOCK v2 (05.12, Anna): the price never stands alone — it always has a label that says
+   what it is and a line that explains it, in both states. Smaller and calmer than before.
+   Static info → soft cream panel, no border, no shadow (shadow = interactive). */
+.after-sale{display:none}
+.sale-over .on-sale{display:none}
+.sale-over .after-sale{display:inline}
+.pinfo{margin:16px 0 24px;padding:16px;background:var(--cream);border-radius:16px;text-align:center}
+.plabel{margin:0;font-weight:700;font-size:12px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pinfo .pl{margin:8px 0 4px;gap:12px}
+.pinfo .pl .now{font-size:44px;line-height:48px;color:var(--tomato)}
+.sale-over .pinfo .pl .now{color:var(--ink)}
+.pinfo .pl s{font-size:26px}
+.pinfo .chip{background:var(--mustard);border:2px solid var(--ink);border-radius:12px;padding:2px 10px;font-family:Poppins,sans-serif;font-weight:800;font-size:16px;line-height:24px;transform:rotate(-6deg);white-space:nowrap}
+.sale-over .pinfo .chip{background:var(--lime);font-weight:700;font-size:14px}
+.per{margin:0;font-weight:500;font-size:14px;line-height:20px;color:var(--muted)}
+.pinfo .ends{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--hair)}
 .timer .tc{font-variant-numeric:tabular-nums;white-space:nowrap;text-transform:none}
 .timer .tc b{font-weight:700;color:var(--ink)}
-/* after the sale: the full price is calm, not a big red number (price scares) */
-.pl.full{margin:8px 0 24px}
-.pl.full .now{font-size:32px;font-weight:700;color:var(--ink)}

@@ -47,8 +47,12 @@
 
 <section class="price" id="buy"><div class="wrap"><div class="pbox">
   <h2>The Holiday Meal Plan</h2>
-  <div class="pl"><span class="now">$9</span><s>$12</s><span class="off">-25%</span></div>
-  <p class="ends timer">Sale price ends in <span class="tc"><b data-u="d">0</b>d <b data-u="h">00</b>h <b data-u="m">00</b>m <b data-u="s">00</b>s</span></p>
+  <div class="pinfo">
+    <p class="plabel"><span class="on-sale">Launch price · one-time payment</span><span class="after-sale">One-time payment · no subscription</span></p>
+    <div class="pl"><span class="now"><span class="on-sale">$9</span><span class="after-sale">$12</span></span><s class="on-sale">$12</s><span class="chip"><span class="on-sale">-25%</span><span class="after-sale">40¢ a recipe</span></span></div>
+    <p class="per"><span class="on-sale">That's 30¢ a recipe · instant download</span><span class="after-sale">30 recipes and 5 grocery lists</span></p>
+    <p class="ends timer on-sale">Launch price ends in <span class="tc"><b data-u="d">0</b>d <b data-u="h">00</b>h <b data-u="m">00</b>m <b data-u="s">00</b>s</span></p>
+  </div>
   <ul class="gets">
     <li><img src="img/w1d3.jpg" alt=""><i>✓</i>14 weeknight dinner recipes, Dec 7–24</li>
     <li><img src="img/xm1.jpg" alt=""><i>✓</i>Christmas Day menu + timeline</li>
@@ -85,7 +89,7 @@
   <img class="sticker s1" src="img/decor/gift.png" alt="">
   <h2 class="c light">How it works</h2>
   <div class="steps">
-    <div class="step"><div class="n">1</div><strong>Get the plan</strong><p>One payment of $9. No subscription, nothing to cancel.</p></div>
+    <div class="step"><div class="n">1</div><strong>Get the plan</strong><p>One payment of <span class="on-sale">$9</span><span class="after-sale">$12</span>. No subscription, nothing to cancel.</p></div>
     <div class="step"><div class="n">2</div><strong>Download the PDF</strong><p>It opens right away, and a copy lands in your email.</p></div>
     <div class="step"><div class="n">3</div><strong>Shop once, cook all week</strong><p>Take the shopping list to the store, then follow the day's recipe.</p></div>
   </div>
@@ -100,8 +104,12 @@
 
 <section class="price"><div class="wrap"><div class="pbox">
   <h2>The Holiday Meal Plan</h2>
-  <div class="pl"><span class="now">$9</span><s>$12</s><span class="off">-25%</span></div>
-  <p class="ends timer">Sale price ends in <span class="tc"><b data-u="d">0</b>d <b data-u="h">00</b>h <b data-u="m">00</b>m <b data-u="s">00</b>s</span></p>
+  <div class="pinfo">
+    <p class="plabel"><span class="on-sale">Launch price · one-time payment</span><span class="after-sale">One-time payment · no subscription</span></p>
+    <div class="pl"><span class="now"><span class="on-sale">$9</span><span class="after-sale">$12</span></span><s class="on-sale">$12</s><span class="chip"><span class="on-sale">-25%</span><span class="after-sale">40¢ a recipe</span></span></div>
+    <p class="per"><span class="on-sale">That's 30¢ a recipe · instant download</span><span class="after-sale">30 recipes and 5 grocery lists</span></p>
+    <p class="ends timer on-sale">Launch price ends in <span class="tc"><b data-u="d">0</b>d <b data-u="h">00</b>h <b data-u="m">00</b>m <b data-u="s">00</b>s</span></p>
+  </div>
   <ul class="gets">
     <li><img src="img/w1d3.jpg" alt=""><i>✓</i>14 weeknight dinner recipes, Dec 7–24</li>
     <li><img src="img/xm1.jpg" alt=""><i>✓</i>Christmas Day menu + timeline</li>
@@ -163,16 +171,16 @@ if (CHECKOUT_URL) document.querySelectorAll("a.buy").forEach(a => a.href = CHECK
   others.forEach(b => io.observe(b));
 })();
 
-// Launch-price countdown (Anna 05.12): real deadline, end of Dec 7 US Eastern.
-// When it passes, the timer goes away and the shown price becomes $12 (the Creem price must change too).
+// Launch-price countdown (Anna 05.12): real deadline, end of Dec 17 US Eastern (moved from Dec 7 on 05.12).
+// When it passes, <html> gets .sale-over: timer and discount go away, every price shows $12.
+// The Creem checkout price must be changed to $12 at the same moment.
 (() => {
-  const END = Date.parse("2026-12-07T23:59:59-05:00");
+  const END = Date.parse("2026-12-17T23:59:59-05:00");
   const pad = n => String(n).padStart(2, "0");
   const tick = () => {
     const left = Math.max(0, END - Date.now());
     if (!left) {
-      document.querySelectorAll(".timer").forEach(t => t.remove());
-      document.querySelectorAll(".pl").forEach(p => { p.classList.add("full"); p.querySelector(".now").textContent = "$12"; p.querySelector("s")?.remove(); p.querySelector(".off")?.remove(); });
+      document.documentElement.classList.add("sale-over");
       return clearInterval(iv);
     }
     const sec = Math.floor(left / 1000);

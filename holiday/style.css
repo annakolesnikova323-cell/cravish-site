@@ -383,3 +383,4 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
 .pinfo .pl{margin:0 0 4px}
 .pinfo .ends{margin:0 0 4px}
 .terms{margin:0}
+.pinfo{margin-top:16px} /* a bit more air between the title and the price (Anna 05.12) */

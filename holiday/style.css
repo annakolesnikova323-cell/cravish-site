@@ -532,3 +532,6 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
 /* Week 4 in the menu (Anna 05.12) */
 @media (min-width:600px) and (max-width:899px){.weeks{grid-template-columns:repeat(2,1fr);gap:12px}}
 @media (min-width:900px){.weeks{grid-template-columns:repeat(4,1fr)}}
+
+/* new green PDF cover on the green hero: light paper edge so it doesn't melt into the background */
+.hp-c img{box-sizing:border-box;border:3px solid #FFF5DC;border-radius:6.2%/4.9%}

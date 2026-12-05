@@ -379,3 +379,7 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
 .pinfo{margin:8px 0 16px}
 .gets{margin:0 0 16px}
 .guarantee{margin:0 0 16px}
+/* price, timer, what you get and terms read as ONE group (Anna 05.12): tight 4 px steps inside it */
+.pinfo .pl{margin:0 0 4px}
+.pinfo .ends{margin:0 0 4px}
+.terms{margin:0}

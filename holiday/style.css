@@ -380,7 +380,7 @@ footer{padding:32px 0 112px} /* 32 + room for the sticky bar (12+56+12) */
 .pinfo .pl .now{font-size:40px;line-height:44px}
 .pinfo .pl s{font-size:24px}
 .pinfo .ends{margin:0 0 8px}
-.pinfo .ends .tl{font-size:12px;line-height:16px} /* smaller label (Anna 05.12) */
+.pinfo .ends .tl{font-size:14px;line-height:20px} /* short label "Sale ends in" (Anna 05.12: shorter wording, not smaller type) */
 .pinfo .timer .tc{font-size:16px;line-height:20px}
 .per{font-size:15px;line-height:20px}
 .gets{gap:4px;margin:0 0 16px}
